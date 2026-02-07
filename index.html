@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Rose Day Fuggu
+ 🌹</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+body{
+    background: linear-gradient(135deg,#ffdde1,#ee9ca7);
+    overflow-x:hidden;
+    text-align:center;
+    color:#b30047;
+}
+.section{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    animation:fadeIn 2s;
+}
+h1{
+    font-size:2.6em;
+}
+p{
+    font-size:1.2em;
+    max-width:800px;
+    line-height:1.7;
+    margin-top:20px;
+}
+button{
+    margin-top:30px;
+    padding:15px 30px;
+    font-size:1.1em;
+    border:none;
+    border-radius:30px;
+    background:#ff3366;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+button:hover{
+    background:#ff004f;
+    transform:scale(1.05);
+}
+.hidden{
+    display:none;
+}
+
+/* Floating hearts & roses */
+.floating{
+    position:fixed;
+    font-size:24px;
+    animation:floatUp 5s linear;
+}
+@keyframes floatUp{
+    0%{transform:translateY(0); opacity:1;}
+    100%{transform:translateY(-120vh); opacity:0;}
+}
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+.task{
+    background:rgba(255,255,255,0.3);
+    padding:20px;
+    border-radius:20px;
+    margin:15px;
+    max-width:500px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+<source src="https://files.catbox.moe/4ql7ok.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.addEventListener("click",()=>{
+    document.getElementById("music").play();
+});
+</script>
+
+<!-- FLOATING EFFECT -->
+<script>
+function floatEmoji(){
+    const e=document.createElement("div");
+    e.className="floating";
+    e.innerHTML=Math.random()>0.5?"🌹":"💖";
+    e.style.left=Math.random()*100+"vw";
+    e.style.bottom="-50px";
+    e.style.fontSize=(20+Math.random()*30)+"px";
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),5000);
+}
+setInterval(floatEmoji,300);
+</script>
+
+<!-- SECTION 1 -->
+<div class="section" id="s1">
+    <h1>Hey Fuggu🌹</h1>
+    <p>
+        Aaj **Rose Day** hai…  
+        aur main chahta tha ki ye din tumhare liye  
+        **thoda sa zyada special ho** 💖  
+        <br><br>
+        Ek chhota sa surprise ready hai…  
+        bas thoda sa patience 😉
+    </p>
+    <button onclick="next('s1','s2')">Start the Surprise 💌</button>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section hidden" id="s2">
+    <h1>🌹 Rose for You 🌹</h1>
+    <p>
+        Agar ek rose tumhari muskaan hota,  
+        toh wo kabhi murjhata nahi…  
+        kyunki tumhari smile  
+        meri duniya bright kar deti hai 💫
+    </p>
+    <button onclick="next('s2','s3')">Next 💖</button>
+</div>
+
+<!-- SECTION 3 TASKS -->
+<div class="section hidden" id="s3">
+    <h1>Mini Love Tasks 😄</h1>
+
+    <div class="task">🌸 Task 1: Apni cutest smile imagine karo 😊</div>
+    <div class="task">🌸 Task 2: Socho koi tumhe bohot care karta hai 💞</div>
+    <div class="task">🌸 Task 3: Naam guess karo… Ansh 😌</div>
+
+    <button onclick="next('s3','s4')">Unlock Final Surprise 🔐</button>
+</div>
+
+<!-- FINAL CONFESSION -->
+<div class="section hidden" id="s4">
+    <h1>I Love You Fuggu 💖</h1>
+    <p>
+        Fuggu…  
+        main words me shayad sab kuch perfect na keh paun  
+        par dil se ek baat sach hai ❤️  
+        <br><br>
+        **I love you so much.**  
+        Tum meri life ka sabse beautiful part ho 🌹  
+        <br><br>
+        Is Rose Day par  
+        ye rose sirf flower nahi,  
+        meri feelings hai tumhare liye 💌
+        <br><br>
+        – Yours, Ansh🌸
+    </p>
+</div>
+
+<script>
+function next(a,b){
+    document.getElementById(a).classList.add("hidden");
+    document.getElementById(b).classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
